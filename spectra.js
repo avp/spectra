@@ -701,7 +701,15 @@
    * Calculates the luma of the color, i.e. how it appears on screen.
    */
   Spectra.fn.prototype.luma = function() {
-    return (0.2126 * this.red()) + (0.7152 * this.green()) + (0.0722 * this.blue());
+    var toLinear = function(channel) {
+      var sRGB = channel / 255;
+      return sRGB <= 0.03928 ? sRGB / 12.92 :
+        Math.pow((sRGB + 0.055) / 1.055, 2.4);
+    };
+
+    return (0.2126 * toLinear(this.red())) +
+      (0.7152 * toLinear(this.green())) +
+      (0.0722 * toLinear(this.blue()));
   };
 
   /**
