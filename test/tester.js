@@ -211,7 +211,11 @@ describe('Spectra', function() {
       expect(color.desaturate(10).hex()).toBe('#f42552');
       expect(color.fadeIn(7).alpha()).toBeCloseTo(0.67, 1);
       expect(color.fadeOut(5).alpha()).toBeCloseTo(0.55, 1);
-      expect(color.luma()).toBeCloseTo(77.5, 1);
+      expect(color.luma()).toBeCloseTo(0.2246326, 6);
+      expect(Spectra('#000000').luma()).toBe(0);
+      expect(Spectra('#ffffff').luma()).toBeCloseTo(1, 6);
+      expect(Spectra('#0a0a0a').luma()).toBeCloseTo(0.0030353, 6);
+      expect(Spectra('#0b0b0b').luma()).toBeCloseTo(0.0033465, 6);
       expect(color.grayscale().hex()).toBe('#8c8c8c');
       expect(color.isDark()).toBe(true);
       expect(color.isLight()).toBe(false);
